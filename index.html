@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Social Growth Family helps creators learn, collaborate and grow with practical AI tools.">
+<title>Social Growth Family — Grow Together</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c32;--panel2:#1b2742;--text:#f4f7ff;--muted:#aab6d0;--a:#75e0bd;--b:#8aa7ff;--line:#2b3856}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1c3151 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.55 system-ui,Arial}
+a{color:var(--a)}.wrap{max-width:1120px;margin:auto;padding:0 18px}.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}.brand{font-weight:850;letter-spacing:.2px}.brand span{color:var(--a)}.nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-size:14px}
+.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:var(--a);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:14px 0}h2{font-size:28px;margin:0 0 8px}p{color:var(--muted)}.lead{font-size:18px;max-width:650px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;background:var(--a);color:#092018;font-weight:800;text-decoration:none;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.hero-card,.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 50px #0003}.statgrid,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:14px;background:#ffffff08;border-radius:14px}.stat b{font-size:24px;display:block;color:var(--a)}section{padding:42px 0}.section-head{margin-bottom:20px}.grid.two{grid-template-columns:repeat(2,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 10px;color:var(--muted);font-size:12px;margin:3px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;background:#0d1528;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:100px;resize:vertical}.result{white-space:pre-wrap;background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:70px;color:#e7edff;margin-top:12px}.muted{font-size:13px;color:var(--muted)}.notice{border-left:3px solid var(--a);padding:10px 14px;background:#75e0bd12;border-radius:8px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.grid,.grid.two,.grid.four,.statgrid{grid-template-columns:1fr}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">SOCIAL <span>GROWTH</span> FAMILY</div><nav><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#join">Join free</a></nav></header>
+<main>
+<div class="wrap hero">
+ <div><div class="eyebrow">A worldwide creator community</div><h1>Grow smarter.<br><span style="color:var(--a)">Grow together.</span></h1>
+ <p class="lead">Free creator tools, practical learning and collaboration opportunities — built for people growing on YouTube, TikTok, Instagram and Facebook.</p>
+ <a class="btn" href="#ai">Try AI Creator Studio</a> <a class="btn secondary" href="#join">Join the community</a></div>
+ <div class="hero-card"><div class="eyebrow">Your creator toolkit</div><h2>One place to move forward</h2><div class="statgrid"><div class="stat"><b>01</b><span class="muted">AI ideas & captions</span></div><div class="stat"><b>02</b><span class="muted">Creator learning</span></div><div class="stat"><b>03</b><span class="muted">Collaboration</span></div></div><p class="muted">No fake followers. No bots. No guaranteed-views claims. Just useful creator support.</p></div>
+</div>
+<section class="wrap" id="ai"><div class="section-head"><div class="eyebrow">Free tool</div><h2>AI Creator Studio</h2><p>Generate content ideas, hooks, captions and hashtags for your next post.</p></div>
+<div class="grid two"><div class="card">
+<label for="platform">Platform</label><select id="platform"><option>YouTube Shorts</option><option>TikTok</option><option>Instagram Reels</option><option>Facebook</option></select>
+<label for="topic">Video topic</label><input id="topic" placeholder="e.g. funny baby, cooking, education">
+<label for="language">Language</label><select id="language"><option>Roman Urdu</option><option>Urdu</option><option>English</option><option>Sindhi</option></select>
+<label for="goal">What do you need?</label><select id="goal"><option value="complete post pack">Complete post pack (idea, hook, caption, hashtags)</option><option value="10 video ideas">10 video ideas</option><option value="caption and hashtags">Caption and hashtags</option><option value="30-second script">30-second video script</option></select>
+<button class="btn" id="generate" style="margin-top:14px;width:100%">Generate with AI</button><div class="result" id="airesult">Your result will appear here.</div><p class="muted">AI output is a starting point. Check facts, rights and platform rules before posting.</p>
+</div><div class="card"><h2>Creator growth checklist</h2><p>Build a real audience through useful, original content.</p><p>✓ Choose one clear audience and topic</p><p>✓ Start with a strong first 2 seconds</p><p>✓ Add readable captions and clear audio</p><p>✓ Post consistently and study retention</p><p>✓ Reply to genuine comments</p><p>✗ Never buy fake followers or automate spam</p><div class="notice">AI feature becomes live after the owner connects a secure server function and AI API key. Setup instructions are in the included README.</div></div></div>
+</section>
+<section class="wrap" id="learn"><div class="section-head"><div class="eyebrow">Learn & connect</div><h2>More than a follower exchange</h2></div><div class="grid four">
+<div class="card"><h3>Learning Hub</h3><p>Short guides for titles, thumbnails, hooks, editing and analytics.</p></div>
+<div class="card"><h3>Collaboration Finder</h3><p>Meet creators in similar niches and plan genuine collaborations.</p></div>
+<div class="card"><h3>Creator Showcase</h3><p>Opt-in public profiles help creators discover each other's work.</p></div>
+<div class="card"><h3>Opportunity Board</h3><p>Share legitimate creator opportunities and clearly labelled sponsorships.</p></div>
+</div></section>
+<section class="wrap" id="join"><div class="section-head"><div class="eyebrow">Free registration</div><h2>Join Social Growth Family</h2><p>Register with public profile links only. Never enter social-media passwords or OTPs.</p></div>
+<div class="card" style="max-width:700px"><form id="joinform">
+<label>Your display name</label><input id="name" required maxlength="60" placeholder="Creator name">
+<label>Email (optional)</label><input id="email" type="email" maxlength="120" placeholder="you@example.com">
+<label>Country</label><input id="country" required maxlength="60" placeholder="Pakistan">
+<label>Main platform</label><select id="mainplatform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Other</option></select>
+<label>Public profile URL</label><input id="profile" type="url" required maxlength="300" placeholder="https://...">
+<label>Your content niche</label><input id="niche" required maxlength="80" placeholder="Education, comedy, cooking...">
+<button class="btn" style="margin-top:15px">Submit registration</button><p class="muted" id="joinstatus">Registration requires the database setup described in README. Until connected, this demo will not save submissions.</p>
+</form></div></section>
+<section class="wrap"><div class="card"><div class="eyebrow">Sustainable support</div><h2>Keep core tools free</h2><p>Possible owner revenue: clearly labelled sponsored creator spotlights, optional featured listings, relevant affiliate links and display ads after approval. Never charge users for fake engagement or promise growth.</p><p class="muted">Paid placements should be optional, transparent and added only after the site has real visitors and moderation.</p></div></section>
+</main>
+<footer class="wrap footer">© <span id="year"></span> Social Growth Family · Community first · Privacy and safety matter.</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const SUPABASE_URL=''; // Add project URL after setup
+const SUPABASE_ANON_KEY=''; // Public anon key only; never put service-role keys here
+const AI_FUNCTION_URL=SUPABASE_URL ? SUPABASE_URL+'/functions/v1/creator-ai' : '';
+document.getElementById('generate').addEventListener('click',async()=>{
+ const topic=document.getElementById('topic').value.trim(), out=document.getElementById('airesult'), btn=document.getElementById('generate');
+ if(!topic){out.textContent='Please enter a video topic first.';return}
+ if(!AI_FUNCTION_URL||!SUPABASE_ANON_KEY){out.textContent='AI is not connected yet. Owner setup is required: deploy the secure Edge Function and add the project URL + anon key in index.html. See README.';return}
+ btn.disabled=true;out.textContent='Creating your content...';
+ try{const r=await fetch(AI_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify({platform:document.getElementById('platform').value,topic,language:document.getElementById('language').value,goal:document.getElementById('goal').value})});
+ const data=await r.json();if(!r.ok)throw new Error(data.error||'AI request failed');out.textContent=data.result||'No result returned.'}
+ catch(e){out.textContent='Could not reach AI right now: '+e.message}
+ finally{btn.disabled=false}
+});
+document.getElementById('joinform').addEventListener('submit',async e=>{
+ e.preventDefault();const s=document.getElementById('joinstatus');
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY){s.textContent='Demo only: connect Supabase and configure the database before accepting real registrations.';return}
+ const payload={display_name:document.getElementById('name').value.trim(),email:document.getElementById('email').value.trim()||null,country:document.getElementById('country').value.trim(),platform:document.getElementById('mainplatform').value,profile_url:document.getElementById('profile').value.trim(),niche:document.getElementById('niche').value.trim()};
+ try{const r=await fetch(SUPABASE_URL+'/rest/v1/creators',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('Registration could not be saved');s.textContent='Registration received. Welcome to the community!';e.target.reset()}
+ catch(err){s.textContent='Registration failed. Please try again later.'}
+});
+</script>
+</body></html>
