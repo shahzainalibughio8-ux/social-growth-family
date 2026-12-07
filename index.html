@@ -51,27 +51,64 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section class="wrap"><div class="card"><div class="eyebrow">Sustainable support</div><h2>Keep core tools free</h2><p>Possible owner revenue: clearly labelled sponsored creator spotlights, optional featured listings, relevant affiliate links and display ads after approval. Never charge users for fake engagement or promise growth.</p><p class="muted">Paid placements should be optional, transparent and added only after the site has real visitors and moderation.</p></div></section>
 </main>
 <footer class="wrap footer">© <span id="year"></span> Social Growth Family · Community first · Privacy and safety matter.</footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-https://ndktqzzoiztkeufhhdy.supabase.co
-sb_publishable_W5crj8fbgLrvjIU7wEaEkg_m8naSYEH
-const AI_FUNCTION_URL=SUPABASE_URL ? SUPABASE_URL+'/functions/v1/creator-ai' : '';
-document.getElementById('generate').addEventListener('click',async()=>{
- const topic=document.getElementById('topic').value.trim(), out=document.getElementById('airesult'), btn=document.getElementById('generate');
- if(!topic){out.textContent='Please enter a video topic first.';return}
- if(!AI_FUNCTION_URL||!SUPABASE_ANON_KEY){out.textContent='AI is not connected yet. Owner setup is required: deploy the secure Edge Function and add the project URL + anon key in index.html. See README.';return}
- btn.disabled=true;out.textContent='Creating your content...';
- try{const r=await fetch(AI_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify({platform:document.getElementById('platform').value,topic,language:document.getElementById('language').value,goal:document.getElementById('goal').value})});
- const data=await r.json();if(!r.ok)throw new Error(data.error||'AI request failed');out.textContent=data.result||'No result returned.'}
- catch(e){out.textContent='Could not reach AI right now: '+e.message}
- finally{btn.disabled=false}
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const SUPABASE_URL = 'https://ndktqzzoiztkeufhhdy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_W5crj8fbgLrvjIU7wEaEkg_m8naSYEH';
+
+const AI_FUNCTION_URL = SUPABASE_URL + '/functions/v1/creator-ai';
+
+document.getElementById('generate').addEventListener('click', async () => {
+  const topic = document.getElementById('topic').value.trim();
+  const out = document.getElementById('airesult');
+  const btn = document.getElementById('generate');
+
+  if (!topic) {
+    out.textContent = 'Please enter a video topic first.';
+    return;
+  }
+
+  out.textContent = 'AI is not connected yet. Please try again later.';
 });
-document.getElementById('joinform').addEventListener('submit',async e=>{
- e.preventDefault();const s=document.getElementById('joinstatus');
- if(!SUPABASE_URL||!SUPABASE_ANON_KEY){s.textContent='Demo only: connect Supabase and configure the database before accepting real registrations.';return}
- const payload={display_name:document.getElementById('name').value.trim(),email:document.getElementById('email').value.trim()||null,country:document.getElementById('country').value.trim(),platform:document.getElementById('mainplatform').value,profile_url:document.getElementById('profile').value.trim(),niche:document.getElementById('niche').value.trim()};
- try{const r=await fetch(SUPABASE_URL+'/rest/v1/creators',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('Registration could not be saved');s.textContent='Registration received. Welcome to the community!';e.target.reset()}
- catch(err){s.textContent='Registration failed. Please try again later.'}
+
+document.getElementById('joinform').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const s = document.getElementById('joinstatus');
+
+  const payload = {
+    display_name: document.getElementById('name').value.trim(),
+    country: document.getElementById('country').value.trim(),
+    platform: document.getElementById('mainplatform').value,
+    profile_url: document.getElementById('profile').value.trim(),
+    niche: document.getElementById('niche').value.trim()
+  };
+
+  s.textContent = 'Submitting registration...';
+
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/creator_signups', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!r.ok) {
+      const error = await r.text();
+      throw new Error(error);
+    }
+
+    s.textContent = 'Registration received. Welcome to Social Growth Family!';
+    e.target.reset();
+  } catch (err) {
+    s.textContent = 'Registration failed: ' + err.message;
+  }
 });
 </script>
 </body></html>
